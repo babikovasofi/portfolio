@@ -72,6 +72,15 @@
   .video-embed { position: relative; padding-top: 56.25%; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
   .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .pdf { height: 480px; background: var(--bg); }
+  .devfest-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; max-width: 728px; }
+  .devfest-gallery-stack { display: grid; gap: 8px; }
+  .devfest-gallery img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .devfest-gallery-tall { position: relative; }
+  .devfest-gallery-tall img { position: absolute; height: 100%; object-fit: cover; }
+  @media (max-width: 480px) {
+    .devfest-gallery { grid-template-columns: 1fr; }
+    .devfest-gallery-tall img { position: static; height: auto; }
+  }
   .proof { display: inline-block; margin-top: 8px; }
   .proof img { max-width: 100%; width: 360px; border-radius: 8px; border: 1px solid var(--line); display: block; }
   .proof span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
@@ -120,8 +129,13 @@
   <div class="card" id="activity">
     <h3>Активность</h3>
     <p>Оргкоманда <a href="https://www.devfest.ru" target="_blank"><b>DevFest 2026</b></a> (одно из крупнейших ИТ-событий Омска) — готовила и вела интеллектуальную игру «Космические бои».</p>
-    <a class="proof" href="files/devfest-1.jpg" target="_blank"><img src="files/devfest-1.jpg" alt="Фото 1 с DevFest 2026" loading="lazy"></a>
-    <a class="proof" href="files/devfest-2.jpg" target="_blank"><img src="files/devfest-2.jpg" alt="Фото 2 с DevFest 2026" loading="lazy"></a>
+    <div class="devfest-gallery">
+      <div class="devfest-gallery-stack">
+        <a href="files/devfest-3.jpg" target="_blank"><img src="files/devfest-3.jpg" alt="Зрители DevFest 2026 в зале" width="1440" height="960" loading="lazy"></a>
+        <a href="files/devfest-1.jpg" target="_blank"><img src="files/devfest-1.jpg" alt="Фото 1 с DevFest 2026" loading="lazy"></a>
+      </div>
+      <a class="devfest-gallery-tall" href="files/devfest-2.jpg" target="_blank"><img src="files/devfest-2.jpg" alt="Фото 2 с DevFest 2026" loading="lazy"></a>
+    </div>
   </div>
 
   <div class="card">
