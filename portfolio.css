@@ -330,11 +330,10 @@ button {
 }
 
 nav {
-  padding-inline: clamp(0px, 8vw - 32px, 56px);
-  justify-content: space-between;
+  justify-content: center;
   font-size: clamp(14px, 3.8vw, 26px);
   font-weight: 500;
-  gap: 6px;
+  gap: clamp(10px, 13vw - 34px, 90px);
 }
 nav a {
   padding: 10px 0;
