@@ -81,11 +81,6 @@ p,
 li {
   color: #c3c2d3;
 }
-header p {
-  max-width: 480px;
-  font-size: 18px;
-  margin: 26px 0 32px;
-}
 .contacts {
   font-weight: 550;
   gap: 22px;
@@ -311,10 +306,6 @@ button {
     font-size: 12px;
     letter-spacing: 0;
   }
-  header p {
-    font-size: 16px;
-    margin: 20px auto;
-  }
   .contacts {
     justify-content: center;
     gap: 14px;
@@ -339,6 +330,7 @@ button {
 }
 
 nav {
+  padding-inline: clamp(0px, 8vw - 32px, 56px);
   justify-content: space-between;
   font-size: clamp(14px, 3.8vw, 26px);
   font-weight: 500;
