@@ -40,6 +40,8 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
+  .portrait { float: right; width: 144px; height: auto; margin: 0 0 14px 22px; border-radius: 50%; }
+  header { display: flow-root; }
   header h1 { font-size: 40px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.02em; }
   .role { font-size: 18px; font-weight: 600; color: var(--accent); margin: 0 0 14px; }
   .lead { color: var(--muted); margin: 0 0 10px; }
@@ -87,6 +89,7 @@
 
   footer { margin-top: 56px; color: var(--muted); font-size: 14px; text-align: center; }
   @media (max-width: 600px) {
+    .portrait { float: none; display: block; width: 104px; margin: 0 0 16px; }
     header h1 { font-size: 32px; }
     .pdf { height: 260px; }
     .card { padding: 18px 16px 14px; }
@@ -97,6 +100,7 @@
 <div class="wrap">
 
 <header>
+  <img class="portrait" src="files/sofia.jpg" width="640" height="640" alt="София Бабикова">
   <h1>София Бабикова</h1>
   <p class="role">AI-инженер · Full-stack разработчик</p>
   <p class="lead">Студентка ОмГТУ, «Программная инженерия» — «Индустриальная разработка программных продуктов», Омск.</p>
