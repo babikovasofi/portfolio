@@ -16,13 +16,6 @@ body {
     radial-gradient(ellipse at 78% 53%, #44346d 0, transparent 42%),
     linear-gradient(160deg, #090a17, #17152b 80%, #10101c);
 }
-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
 main,
 header,
 nav,
@@ -53,11 +46,6 @@ nav {
   height: 80px;
   border-bottom: 1px solid #ffffff24;
 }
-.brand {
-  margin-right: auto;
-  font: italic 24px Georgia;
-  color: #d4beff;
-}
 header {
   display: flex;
   flex-direction: row-reverse;
@@ -69,7 +57,6 @@ header {
   width: 53%;
 }
 small,
-.meta,
 .badge,
 .proof span,
 footer {
@@ -145,13 +132,6 @@ header p {
   inset: -10%;
   border-color: #e4dcff38;
 }
-.orbit b {
-  position: absolute;
-  right: -10%;
-  top: 1%;
-  font-size: 42px;
-  text-shadow: 0 0 15px #fff;
-}
 section {
   padding: 56px 0 22px;
   scroll-margin-top: 12px;
@@ -159,12 +139,6 @@ section {
 h2 {
   font-size: clamp(43px, 6vw, 72px);
   margin: 0 0 40px;
-}
-h2:after {
-  content: " ✦";
-  color: #ba9fee;
-  font-size: 0.45em;
-  vertical-align: middle;
 }
 article {
   border-top: 1px solid #ffffff24;
@@ -317,12 +291,6 @@ button {
     gap: 10px;
     height: 62px;
   }
-  .brand {
-    font-size: 0;
-  }
-  .brand:first-letter {
-    font-size: 22px;
-  }
   header {
     flex-direction: column;
     padding: 50px 0;
@@ -332,9 +300,6 @@ button {
   .orbit {
     width: 48%;
     margin: 0;
-  }
-  .orbit b {
-    font-size: 24px;
   }
   .intro {
     width: 100%;
@@ -370,5 +335,86 @@ button {
   }
   .bar {
     font-size: 12px;
+  }
+}
+
+nav {
+  justify-content: space-between;
+  font-size: clamp(14px, 3.8vw, 26px);
+  font-weight: 500;
+  gap: 6px;
+}
+nav a {
+  padding: 10px 0;
+  transition:
+    color 0.25s,
+    translate 0.25s;
+}
+nav a:hover {
+  translate: 0 -3px;
+}
+.glow {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(ellipse at 68% 46%, #a68cff40, transparent 30%),
+    radial-gradient(ellipse at 30% 70%, #5350e52b, transparent 32%);
+  pointer-events: none;
+}
+.preview {
+  display: grid;
+  max-width: 520px;
+  gap: 12px;
+  margin: 22px 0 0;
+  color: #dacbff;
+  font-weight: 550;
+}
+.preview img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px #0003;
+}
+.loom {
+  background: #d3bfff;
+  color: #161225;
+}
+.loom:hover {
+  color: #352953;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .glow {
+    transform: translate(var(--x), var(--y));
+    transition: transform 0.65s ease-out;
+  }
+  .orbit {
+    translate: 0 var(--drift);
+    transition: translate 0.18s ease-out;
+  }
+  .orbit i {
+    animation: breathe 7s ease-in-out infinite alternate;
+  }
+  @keyframes breathe {
+    to {
+      scale: 1.08;
+      border-color: #ddcaff88;
+    }
+  }
+  .preview img {
+    transition: transform 0.35s;
+  }
+  .preview:hover img {
+    transform: translateY(-5px);
+  }
+  dialog[open] {
+    animation: open 0.24s ease-out;
+  }
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
   }
 }

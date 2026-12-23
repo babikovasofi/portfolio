@@ -1,21 +1,23 @@
-const sky = document.querySelector("canvas");
-const context = sky.getContext("2d");
-new ResizeObserver(() => {
-  sky.width = sky.clientWidth * 2;
-  sky.height = sky.clientHeight * 2;
-  for (let n = 0; n < (sky.width * sky.height) / 6000; n++) {
-    context.fillStyle = "rgba(235,228,255," + Math.random() * 0.85 + ")";
-    context.beginPath();
-    context.arc(
-      Math.random() * sky.width,
-      Math.random() * sky.height,
-      Math.random() * 1.8 + 0.4,
-      0,
-      Math.PI * 2,
+const sky = document.querySelector(".sky");
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  sky.addEventListener("pointermove", (event) => {
+    sky.style.setProperty(
+      "--x",
+      (event.clientX / innerWidth - 0.5) * 130 + "px",
     );
-    context.fill();
-  }
-}).observe(sky);
+    sky.style.setProperty(
+      "--y",
+      (event.clientY / innerHeight - 0.5) * 90 + "px",
+    );
+  });
+  window.addEventListener(
+    "scroll",
+    () => {
+      sky.style.setProperty("--drift", Math.min(scrollY * 0.13, 65) + "px");
+    },
+    { passive: true },
+  );
+}
 
 const viewer = document.querySelector("dialog");
 const stage = viewer.querySelector(".stage");
